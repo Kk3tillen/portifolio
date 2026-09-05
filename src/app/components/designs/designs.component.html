@@ -1,0 +1,44 @@
+<section id="designs" class="section designs">
+  <div class="eyebrow"><span>04. Designs — Figma</span><span class="rule"></span></div>
+
+  <p class="intro">
+    Alguns protótipos e telas que desenvolvi.
+  </p>
+
+  <div class="canvas-grid">
+    @for (item of designs; track item.title) {
+      <article class="frame">
+        <div class="frame-embed">
+          @if (item.figmaEmbedUrl) {
+            <iframe
+              [src]="safeUrl(item.figmaEmbedUrl)"
+              allowfullscreen
+              loading="lazy"
+              title="Design: {{ item.title }}">
+            </iframe>
+            @if (item.externalUrl) {
+              <a class="open-badge" [href]="item.externalUrl" target="_blank" rel="noopener">abrir no Figma ↗</a>
+            }
+          } @else {
+            <div class="frame-placeholder">
+              @if (item.externalUrl) {
+                <a class="external-link" [href]="item.externalUrl" target="_blank" rel="noopener">ver protótipo ↗</a>
+              } @else {
+                <span>+ cole o link de embed do Figma em<br><code>designs.data.ts</code></span>
+              }
+            </div>
+          }
+        </div>
+        <div class="frame-info">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          <div class="tags">
+            @for (tag of item.tags; track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

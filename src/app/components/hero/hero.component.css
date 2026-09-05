@@ -1,0 +1,117 @@
+.hero {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 56px 32px 96px;
+  overflow: hidden;
+}
+.hero > *:not(.glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 640px;
+  height: 640px;
+  max-width: 90vw;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.35), rgba(139, 92, 246, 0) 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.greeting {
+  font-family: var(--font-mono);
+  color: var(--violet-light);
+  font-size: 0.95rem;
+  margin: 0 0 12px;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 2px;
+  background: var(--violet-light);
+  vertical-align: -0.15em;
+  animation: caret-blink 0.9s step-end infinite;
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.dot { color: var(--violet); }
+
+.role {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--text-muted);
+  margin: 6px 0 26px;
+}
+
+.lede {
+  max-width: 60ch;
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin: 0 0 40px;
+}
+
+.lede strong { color: var(--text); font-weight: 600; }
+
+.cta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.socials {
+  display: flex;
+  gap: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--text-muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.socials .icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.socials a:hover {
+  color: var(--violet-light);
+  border-color: var(--violet-light);
+}
+
+.copy-hint {
+  color: var(--violet-light);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.copy-hint.visible { opacity: 1; }
+
+@media (max-width: 640px) {
+  .hero { padding: 88px 20px 64px; }
+}

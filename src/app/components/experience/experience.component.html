@@ -1,0 +1,27 @@
+<section id="experiencia" class="section experience">
+  <div class="eyebrow"><span>02. Experiência</span><span class="rule"></span></div>
+
+  <ol class="timeline">
+    @for (item of items; track item.role) {
+      <li class="entry">
+        <div class="rail"><span class="node"></span></div>
+        <div class="entry-body">
+          <div class="entry-head">
+            <h3>{{ item.role }} <span class="org">— {{ item.org }}</span></h3>
+            <span class="period">{{ item.period }}</span>
+          </div>
+          <ul class="bullets">
+            @for (b of item.bullets; track b) {
+              <li>{{ b }}</li>
+            }
+          </ul>
+          <div class="tech-row">
+            @for (t of item.tech; track t) {
+              <span class="tag">{{ t }}</span>
+            }
+          </div>
+        </div>
+      </li>
+    }
+  </ol>
+</section>

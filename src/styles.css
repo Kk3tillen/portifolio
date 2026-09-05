@@ -1,0 +1,117 @@
+:root {
+  --bg: #08070c;
+  --surface: #100e18;
+  --surface-2: #17141f;
+  --line: #26212f;
+  --text: #f1eef7;
+  --text-muted: #948da6;
+
+  --violet: #8b5cf6;
+  --violet-light: #b794f6;
+  --violet-deep: #4c1d95;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+}
+
+a { color: inherit; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.section {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 110px 32px;
+  position: relative;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 32px;
+}
+
+.eyebrow .rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, var(--violet-light), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--violet-light);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.08);
+  border-radius: 5px;
+  padding: 4px 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover { border-color: var(--violet); transform: translateY(-1px); }
+
+.btn.primary {
+  background: linear-gradient(120deg, var(--violet), #6d28d9);
+  border-color: transparent;
+  color: #f5f2ff;
+  font-weight: 600;
+}
+
+.btn.primary:hover { filter: brightness(1.1); }
+
+@media (max-width: 640px) {
+  .section { padding: 72px 20px; }
+}
