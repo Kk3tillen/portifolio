@@ -1,0 +1,37 @@
+<section id="formacao" class="section education">
+  <div class="eyebrow"><span>05. Formação & Conquistas</span><span class="rule"></span></div>
+
+  <div class="edu-grid">
+    <div class="edu-list">
+      @for (item of education; track item.course) {
+        <article class="edu-card">
+          <span class="status">{{ item.status }} · {{ item.period }}</span>
+          <h3>{{ item.course }}</h3>
+          <p class="inst">{{ item.institution }}</p>
+          @if (item.notes?.length) {
+            <ul>
+              @for (n of item.notes; track n) {
+                <li>{{ n }}</li>
+              }
+            </ul>
+          }
+        </article>
+      }
+    </div>
+
+    <div class="awards">
+      <h3>Prêmios e cursos</h3>
+      <ul>
+        @for (a of achievements; track a.title) {
+          <li>
+            <div class="award-head">
+              <strong>{{ a.title }}</strong>
+              @if (a.year) { <span class="year">{{ a.year }}</span> }
+            </div>
+            <p>{{ a.context }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

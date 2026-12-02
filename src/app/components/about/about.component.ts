@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { PROFILE } from '../../data/profile.data';
 
 @Component({
   selector: 'app-about',
@@ -7,9 +8,6 @@ import { Component } from '@angular/core';
   templateUrl: './about.component.html',
   styleUrl: './about.component.css'
 })
-  export class AboutComponent {
-    stack = [
-      'Kotlin', 'Java', 'Angular', 'TypeScript', 'HTML', 'JavaScript', 
-      'Spring Boot', 'React', 'Node.js', 'MySQL', 'Git', "GitHub", "GitLab", 'Figma', 'AWS S3'
-    ];
-  }
+export class AboutComponent {
+  profile = PROFILE;
+}

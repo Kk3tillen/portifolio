@@ -14,13 +14,6 @@
 
 .text-col strong { color: var(--text); font-weight: 600; }
 
-.stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
-}
-
 .photo-col { display: flex; justify-content: center; }
 
 .photo-frame {

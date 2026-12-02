@@ -1,175 +1,211 @@
+export type ProjectCategory = 'web' | 'mobile';
+
 export interface FeaturedProject {
+  /** Usado como âncora (#proj-<id>) e para referenciar o projeto nas competências. */
+  id: string;
   title: string;
   org: string;
+  category: ProjectCategory;
+  /** Projetos em destaque aparecem primeiro e com cartão maior. */
+  highlight?: boolean;
   description: string;
   bullets: string[];
   tech: string[];
   links: { label: string; url: string }[];
 }
 
+export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  web: 'Web Fullstack',
+  mobile: 'Mobile'
+};
+
+const GH = 'https://github.com/Kk3tillen';
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
+  // ───────────── Web Fullstack ─────────────
   {
-    title: 'Movva',
-    org: 'Em produção',
-    description:
-      'Aplicativo mobile em desenvolvimento ativo, com telas nativas para Android e iOS.',
-    bullets: [
-      'Desenvolvimento das telas Android nativas em Kotlin.',
-      'Contribuição na versão iOS em Swift.'
-    ],
-    tech: ['Kotlin', 'Swift', 'Android'],
-    links: [
-      { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/Movva' }
-    ]
-  },
-  {
+    id: 'suricato',
     title: 'Suricato',
-    org: 'Projeto acadêmico — UFRN',
+    org: 'Projeto acadêmico em equipe — UFRN',
+    category: 'web',
+    highlight: true,
     description:
-      'Plataforma web para atendimento e tratamento de ocorrências urbanas.',
+      'Plataforma web de mapa colaborativo para registro e acompanhamento de ocorrências urbanas, ' +
+      'com painel de indicadores para gestores municipais.',
     bullets: [
-      'Desenvolvimento de funcionalidades da plataforma em conjunto com a equipe.',
-      'Aplicação containerizada com Docker para facilitar o ambiente de desenvolvimento.'
+      'API REST em Spring Boot com autenticação JWT e configuração de CORS.',
+      'Dashboard de ocorrências com consultas estatísticas no PostgreSQL e migrations com Flyway.',
+      'Front-end em React + Tailwind consumindo a API; ambiente com Docker Compose.',
+      'Desenvolvimento em sprints Scrum, com Pull Requests e revisão de código.'
     ],
-    tech: ['JavaScript', 'Spring Boot', 'Docker', 'HTML', 'CSS', 'Scrum'],
+    tech: ['React', 'Spring Boot', 'PostgreSQL', 'JWT', 'Flyway', 'Docker', 'Scrum'],
+    links: [{ label: 'Código no GitHub', url: `${GH}/Suricato` }]
+  },
+  {
+    id: 'finbot',
+    title: 'FinBot',
+    org: 'Projeto pessoal',
+    category: 'web',
+    highlight: true,
+    description:
+      'Bot de organização financeira para WhatsApp com uma API REST em Node.js para consultar transações, resumos e metas.',
+    bullets: [
+      'API REST com Express (transações, resumo do mês, evolução e metas) protegida por API key.',
+      'Persistência com Sequelize (ORM) sobre SQLite.',
+      'Interpretação de mensagens como "Gastei 50 no mercado" para registrar gastos e receitas.'
+    ],
+    tech: ['Node.js', 'Express', 'REST', 'Sequelize', 'SQLite'],
+    links: [{ label: 'Código no GitHub', url: `${GH}/finbot` }]
+  },
+  {
+    id: 'ecommerce',
+    title: 'E-commerce Fullstack',
+    org: 'Em desenvolvimento',
+    category: 'web',
+    description:
+      'Loja virtual separada em back-end Spring Boot e front-end Next.js, organizada como monorepo cliente/servidor.',
+    bullets: [
+      'Back-end em Java com Spring Boot 4 (Gradle) e banco H2.',
+      'Front-end em Next.js 16 + React 19 + Tailwind CSS 4, com TypeScript e ESLint.'
+    ],
+    tech: ['Spring Boot', 'Java', 'Next.js', 'React', 'TypeScript', 'Tailwind'],
+    links: [{ label: 'Código no GitHub', url: `${GH}/e-commerce` }]
+  },
+  {
+    id: 'portfolio',
+    title: 'Este portfólio',
+    org: 'Projeto pessoal',
+    category: 'web',
+    description: 'SPA em Angular 18 com componentes standalone e conteúdo orientado a dados.',
+    bullets: [
+      'Componentes standalone, novo control flow (@for/@if) e dados tipados em TypeScript.',
+      'Imagem Docker (build Node + Nginx) e pipeline de CI no GitHub Actions; deploy na Vercel.'
+    ],
+    tech: ['Angular', 'TypeScript', 'Docker', 'GitHub Actions', 'Vercel'],
     links: [
-      { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/Suricato' }
+      { label: 'Código no GitHub', url: `${GH}/portifolio` },
+      { label: 'Ver site', url: 'https://portifolio-rho-gray.vercel.app' }
     ]
   },
   {
+    id: 'compre-food',
     title: 'CompreFood',
     org: 'Projeto de estudo',
-    description:
-      'Projeto desenvolvido para estudo de Spring Boot, com backend em Java e interface web.',
+    category: 'web',
+    description: 'API em Spring Boot com interface web para consumo, desenvolvida para estudo do framework.',
     bullets: [
-      'Modelagem e implementação da API com Spring Boot.',
-      'Construção da interface web para consumo da API.'
+      'Modelagem e implementação da API REST com Spring Boot.',
+      'Construção da interface web que consome a API.'
     ],
-    tech: ['Java', 'Spring Boot', 'JavaScript', 'CSS', 'HTML'],
+    tech: ['Java', 'Spring Boot', 'REST', 'JavaScript', 'HTML', 'CSS'],
+    links: [{ label: 'Código no GitHub', url: `${GH}/CompreFood` }]
+  },
+  {
+    id: 'movva-demo',
+    title: 'Movva — protótipo web',
+    org: 'Projeto acadêmico — UFRN',
+    category: 'web',
+    description: 'Protótipo navegável do app Movva construído a partir do design no Figma.',
+    bullets: [
+      'Implementação em React + Vite com animações em Framer Motion.',
+      'Layout pensado para celular, com moldura de dispositivo no desktop.'
+    ],
+    tech: ['React', 'Vite', 'Framer Motion', 'Figma'],
     links: [
-      { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/CompreFood' }
+      { label: 'Código no GitHub', url: `${GH}/Movva-Demo` },
+      { label: 'Ver protótipo', url: 'https://movva-demo.vercel.app/' }
     ]
   },
   {
-    title: 'To-Do',
-    org: 'Projeto de estudo',
-    description:
-      'Aplicação simples de lista de tarefas desenvolvida em React.',
-    bullets: [
-      'Gerenciamento de estado das tarefas com hooks do React.',
-      'Deploy contínuo via Vercel.'
-    ],
-    tech: ['React', 'JavaScript', 'CSS'],
-    links: [
-      { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/To-Do' },
-      { label: 'Ver aplicação', url: 'https://to-do-ten-nu.vercel.app' }
-    ]
-  },
-  {
+    id: 'cat-gallery',
     title: 'Cat Gallery',
-    org: 'Projeto de estudo',
-    description:
-      'Galeria de imagens de gatinhos consumindo a The Cat API, desenvolvida para a finalização do curso de introdução a Vue.js e Nuxt do PET-CC UFRN.',
-    bullets: [
-      'Consumo de API externa (The Cat API) para exibição das imagens.',
-      'Construção da interface com Vue.js.'
-    ],
-    tech: ['Vue.js', 'Nuxt', 'JavaScript'],
+    org: 'Curso PET-CC UFRN',
+    category: 'web',
+    description: 'Galeria de imagens consumindo a The Cat API, projeto final do curso de Vue.js e Nuxt do PET-CC UFRN.',
+    bullets: ['Consumo de API REST externa.', 'Interface com Vue.js e Nuxt.'],
+    tech: ['Vue.js', 'Nuxt', 'REST'],
     links: [
-      { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/cat-gallery/tree/main' },
+      { label: 'Código no GitHub', url: `${GH}/cat-gallery` },
       { label: 'Ver aplicação', url: 'https://cat-gallery-ecru.vercel.app/' }
     ]
   },
   {
+    id: 'todo',
+    title: 'To-Do',
+    org: 'Projeto de estudo',
+    category: 'web',
+    description: 'Lista de tarefas em React.',
+    bullets: ['Gerenciamento de estado com hooks do React.', 'Deploy contínuo via Vercel.'],
+    tech: ['React', 'JavaScript', 'CSS'],
+    links: [
+      { label: 'Código no GitHub', url: `${GH}/To-Do` },
+      { label: 'Ver aplicação', url: 'https://to-do-ten-nu.vercel.app' }
+    ]
+  },
+  {
+    id: 'tiro-ao-alvo',
     title: 'Tiro ao Alvo',
-    org: 'Projeto acadêmico — PPI',
-    description:
-      'Jogo web desenvolvido para a matéria de Projeto e Prática Interdisciplinar (PPI).',
-    bullets: [
-      'Lógica do jogo implementada em JavaScript, com backend em PHP.',
-      'Publicação do jogo em hospedagem própria.'
-    ],
+    org: 'Projeto acadêmico — PPI (IFRN)',
+    category: 'web',
+    description: 'Jogo web desenvolvido para a disciplina de Programação para Internet.',
+    bullets: ['Lógica do jogo em JavaScript com back-end em PHP.', 'Publicação em hospedagem própria.'],
     tech: ['PHP', 'JavaScript', 'CSS'],
     links: [
-      { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/Tiro-ao-alvo' },
+      { label: 'Código no GitHub', url: `${GH}/Tiro-ao-alvo` },
       { label: 'Jogar', url: 'https://raposo-nao-pegue.site.je/index.php' }
     ]
   },
   {
+    id: 'dogao',
     title: 'Dogão da Praça',
     org: 'Projeto de estudo',
-    description:
-      'Site para realização de pedidos de cachorro-quente simples e gourmet, produzido para o aprendizado de HTML, CSS e JavaScript.',
-    bullets: [
-      'Construção da interface e do fluxo de pedidos do zero.',
-      'Publicação via GitHub Pages.'
-    ],
+    category: 'web',
+    description: 'Site de pedidos de cachorro-quente feito para aprender HTML, CSS e JavaScript.',
+    bullets: ['Interface e fluxo de pedidos construídos do zero.', 'Publicação via GitHub Pages.'],
     tech: ['HTML', 'CSS', 'JavaScript'],
     links: [
-      { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/dogao-da-praca' },
+      { label: 'Código no GitHub', url: `${GH}/dogao-da-praca` },
       { label: 'Ver site', url: 'https://kk3tillen.github.io/dogao-da-praca/' }
     ]
   },
+
+  // ───────────── Mobile ─────────────
   {
-    title: 'Change Color Voice',
-    org: 'Projeto de estudo',
+    id: 'movva',
+    title: 'Movva',
+    org: 'Projeto acadêmico em equipe — UFRN',
+    category: 'mobile',
+    highlight: true,
     description:
-      'Pequeno projeto de teste utilizando a biblioteca Sphinx4 para reconhecimento de voz.',
+      'App de registro de treinos e dietas com gamificação (contador de dias seguidos), ' +
+      'feito com Kotlin Multiplatform para Android e iOS.',
     bullets: [
-      'Integração com a biblioteca Sphinx4 para captura e reconhecimento de comandos de voz.'
+      'Telas Android nativas em Kotlin e contribuição na versão iOS em Swift.',
+      'Backend no Supabase (Postgres/PostgREST) acessado via Ktor; cache offline com SQLDelight.',
+      'Injeção de dependências com Koin e estado com StateFlow.',
+      'Testes de ViewModel, repositório e UI executados no GitHub Actions a cada PR.'
     ],
-    tech: ['Java', 'Sphinx4'],
-    links: [
-      { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/change-color-voice' }
-    ]
+    tech: ['Kotlin Multiplatform', 'Compose', 'Supabase', 'SQLDelight', 'Koin', 'GitHub Actions'],
+    links: [{ label: 'Código no GitHub', url: `${GH}/Movva` }]
   },
   {
-    title: 'Som Animal',
-    org: 'Projeto acadêmico — PEOO',
+    id: 'sabetodo',
+    title: 'App Gamificado de Espanhol (¡SabeTodo!)',
+    org: 'Projeto de pesquisa — IFRN',
+    category: 'mobile',
     description:
-      'Projeto em Java desenvolvido para exemplificar o uso de polimorfismo em aulas de laboratório ' +
-      'da disciplina de Programação Estruturada e Orientada a Objetos.',
+      'Aplicativo Android gamificado para aprendizagem de espanhol. ' +
+      '1º lugar na SECITEX 2023 e na EXPOTEC 2022.',
     bullets: [
-      'Modelagem de classes e hierarquia de herança para demonstrar polimorfismo na prática.',
-      'Usado como material de apoio durante a monitoria da disciplina.'
+      'Servidor com Apache Tomcat e interfaces Android nativas em Java.',
+      'Design completo do app no Figma.',
+      'Modelagem do banco de dados do conceitual ao físico, com diagramas UML.'
     ],
-    tech: ['Java', 'POO'],
+    tech: ['Java', 'Android', 'Apache Tomcat', 'MySQL', 'Figma'],
     links: [
-      { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/Som-Animal/' }
-    ]
-  },
-  {
-    title: 'Algoritmo Java — Notas de Monitoria',
-    org: 'Material de apoio — IFRN',
-    description:
-      'Repositório em Markdown reunindo os principais assuntos de Java estudados pelos alunos ' +
-      'durante a monitoria de Algoritmos e Programação Orientada a Objetos.',
-    bullets: [
-      'Conteúdo organizado por tópicos para revisão rápida antes de provas e listas.',
-      'Usado como referência de apoio pelos alunos monitorados.'
-    ],
-    tech: ['Java', 'Markdown', 'Material didático'],
-    links: [
-      { label: 'Ver repositório', url: 'https://github.com/Kk3tillen/Algoritmo-Java.git' },
-      { label: 'Ver site', url: 'https://kk3tillen.github.io/Algoritmo-Java/' }
-    ]
-  },
-  {
-    title: 'App Gamificado de Espanhol',
-    org: 'IFRN',
-    description:
-      'Aplicativo Android gamificado para aprendizagem de tarefas comunicativas em espanhol. ' +
-      '1º lugar na SECITEX 2023 (categoria Ciências Exatas e da Terra) e na EXPOTEC 2022 (Mostra de Banners).',
-    bullets: [
-      'Desenvolvimento do servidor com Apache Tomcat e das interfaces Android nativas em Java.',
-      'Design completo do app no Figma, incluindo os protótipos de tela.',
-      'Modelagem do banco de dados do conceitual à implementação física, com diagramas UML.'
-    ],
-    tech: ['Android Studio', 'Java', 'Apache Tomcat', 'MySQL Workbench', 'Figma'],
-    links: [
-      { label: 'Mais sobre o projeto', url: 'https://drive.google.com/file/d/1sjVCE4Mqf4cutymw481iEkTXOxbStOCZ/view?usp=sharing' },
-      { label: 'Protótipos de tela', url: 'https://encurtador.com.br/OMgkw' }
+      { label: 'Código no GitHub', url: `${GH}/SabeTodo` },
+      { label: 'Servidor', url: `${GH}/Servidor-SabeTodo` },
+      { label: 'Mais sobre o projeto', url: 'https://drive.google.com/file/d/1sjVCE4Mqf4cutymw481iEkTXOxbStOCZ/view?usp=sharing' }
     ]
   }
 ];

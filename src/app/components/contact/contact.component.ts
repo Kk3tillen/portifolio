@@ -1,26 +1,15 @@
 import { Component } from '@angular/core';
-
-const EMAIL = 'kketillen4@gmail.com';
+import { PROFILE } from '../../data/profile.data';
+import { SocialLinksComponent } from '../social-links/social-links.component';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [],
+  imports: [SocialLinksComponent],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css'
 })
 export class ContactComponent {
+  profile = PROFILE;
   year = new Date().getFullYear();
-  email = EMAIL;
-  copied = false;
-
-  async copyEmail(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      this.copied = true;
-      setTimeout(() => (this.copied = false), 2500);
-    } catch {
-      // clipboard indisponível — o link mailto ainda funciona normalmente
-    }
-  }
 }

@@ -4,23 +4,28 @@
   <div class="about-grid">
     <div class="text-col">
       <p>
-        Sou Técnica em Informática pelo IFRN e estudante de Bacharelado em Tecnologia da Informação na UFRN. Minha jornada na tecnologia começou ainda na formação técnica, onde tive a oportunidade de explorar diferentes áreas do desenvolvimento e descobrir meu interesse por criar soluções através da programação.
+        Sou <strong>Técnica em Informática pelo IFRN</strong> e estudante de
+        <strong>Bacharelado em Tecnologia da Informação na UFRN (Instituto Metrópole Digital)</strong>.
+        Minha jornada começou na formação técnica, onde explorei diferentes áreas do desenvolvimento
+        e descobri meu interesse por criar soluções através da programação.
       </p>
       <p>
-        Ao longo dessa trajetória, participei de projetos que me permitiram experimentar diferentes etapas do desenvolvimento, desde a criação de interfaces e protótipos no Figma até o desenvolvimento de aplicações e servidores. Também tive a oportunidade de compartilhar conhecimento como monitora de Programação Orientada a Objetos no IFRN.
+        Participei de projetos que passaram por todas as etapas do desenvolvimento: protótipos no Figma,
+        modelagem de banco de dados, APIs REST em <strong>Spring Boot</strong> e <strong>Node.js</strong>,
+        interfaces em <strong>Angular</strong> e <strong>React</strong> e aplicativos Android. Na UFRN, trabalho
+        em equipes com <strong>Scrum</strong>, Pull Requests, <strong>Docker</strong> e integração contínua com
+        <strong>GitHub Actions</strong>.
       </p>
-      <p>Atualmente, trabalho como Desenvolvedora Mobile Júnior, desenvolvendo aplicações Android e buscando constantemente aprender, experimentar novas tecnologias e transformar ideias em projetos.</p>
-      <p>Tecnologias e ferramentas:</p>
-      <div class="stack">
-        @for (tech of stack; track tech) {
-          <span class="tag">{{ tech }}</span>
-        }
-      </div>
+      <p>
+        Também compartilhei conhecimento como monitora de Programação Orientada a Objetos no IFRN.
+        Atualmente sou <strong>Desenvolvedora Mobile Júnior na Gertec</strong>, e quero aplicar essa
+        bagagem em projetos de pesquisa e desenvolvimento web.
+      </p>
     </div>
 
     <div class="photo-col">
       <div class="photo-frame">
-        <img src="assets/img/profile-000.jpg" alt="Foto de Kézia Ketillen" />
+        <img src="assets/img/profile-000.jpg" [alt]="'Foto de ' + profile.name" width="240" height="240" />
       </div>
     </div>
   </div>

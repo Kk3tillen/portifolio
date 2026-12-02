@@ -1,8 +1,8 @@
 <section id="experiencia" class="section experience">
-  <div class="eyebrow"><span>02. Experiência</span><span class="rule"></span></div>
+  <div class="eyebrow"><span>03. Experiência</span><span class="rule"></span></div>
 
   <ol class="timeline">
-    @for (item of items; track item.role) {
+    @for (item of items; track item.role + item.org) {
       <li class="entry">
         <div class="rail"><span class="node"></span></div>
         <div class="entry-body">

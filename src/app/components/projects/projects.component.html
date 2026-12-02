@@ -1,10 +1,29 @@
 <section id="projetos" class="section projects">
-  <div class="eyebrow"><span>03. Projetos em destaque</span><span class="rule"></span></div>
+  <div class="eyebrow"><span>04. Projetos</span><span class="rule"></span></div>
+
+  <div class="filters" role="group" aria-label="Filtrar projetos por categoria">
+    @for (f of filters; track f.value) {
+      <button
+        type="button"
+        class="filter"
+        [class.active]="active === f.value"
+        [attr.aria-pressed]="active === f.value"
+        (click)="select(f.value)">
+        {{ f.label }} <span class="count">{{ f.count }}</span>
+      </button>
+    }
+  </div>
 
   <div class="featured-list">
-    @for (project of featured; track project.title) {
-      <article class="project-card">
+    @for (project of visible; track project.id) {
+      <article class="project-card" [class.highlight]="project.highlight" [id]="'proj-' + project.id">
         <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-meta">
+          <span class="category">{{ categoryLabels[project.category] }}</span>
+          @if (project.highlight) {
+            <span class="star">destaque</span>
+          }
+        </div>
         <div class="card-head">
           <h3>{{ project.title }}</h3>
           <span class="org">{{ project.org }}</span>
@@ -28,4 +47,9 @@
       </article>
     }
   </div>
+
+  <p class="see-all">
+    Mais repositórios em
+    <a class="link" href="https://github.com/Kk3tillen?tab=repositories" target="_blank" rel="noopener">github.com/Kk3tillen</a>.
+  </p>
 </section>

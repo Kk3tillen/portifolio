@@ -23,7 +23,7 @@
 
 .links {
   display: flex;
-  gap: 26px;
+  gap: 22px;
   font-family: var(--font-mono);
   font-size: 0.82rem;
 }
@@ -49,7 +49,7 @@
 
 .resume-link:hover { border-color: var(--violet); }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .links { display: none; }
   .navbar { padding: 16px 20px; }
 }

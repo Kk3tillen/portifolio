@@ -76,42 +76,6 @@ h1 {
   margin-bottom: 36px;
 }
 
-.socials {
-  display: flex;
-  gap: 22px;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-}
-
-.socials a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-  color: var(--text-muted);
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.socials .icon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.socials a:hover {
-  color: var(--violet-light);
-  border-color: var(--violet-light);
-}
-
-.copy-hint {
-  color: var(--violet-light);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.copy-hint.visible { opacity: 1; }
-
 @media (max-width: 640px) {
-  .hero { padding: 88px 20px 64px; }
+  .hero { padding: 72px 20px 64px; }
 }
