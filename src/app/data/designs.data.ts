@@ -1,34 +1,14 @@
 export interface DesignItem {
   title: string;
   description: string;
-  // Link "Compartilhar > Copiar link do embed" do Figma (formato embed)
   figmaEmbedUrl: string;
-  // Opcional: link direto (nao-embed) para "abrir no Figma" enquanto o embed nao esta configurado
   externalUrl?: string;
   tags: string[];
 }
 
-// ============================================================
-// COMO ADICIONAR UM DESIGN SEU DO FIGMA:
-// 1. Abra o arquivo no Figma > botao "Share" > "Copy link"
-// 2. Transforme o link normal em link de embed assim:
-//    de:   https://www.figma.com/file/ABC123/Meu-Projeto
-//    para: https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/file/ABC123/Meu-Projeto
-// 3. Cole o resultado em figmaEmbedUrl abaixo.
-// 4. Duplique o bloco { ... } para cada novo design.
-// ============================================================
 export const DESIGNS: DesignItem[] = [
-  {
-    title: 'Acesso Remoto — Gertec',
-    description:
-      'Protótipo de interface para acesso remoto de dispositivos, desenvolvido no Figma.',
-    figmaEmbedUrl:
-      'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fk2qNBFJ36UY35nkhA4XFaQ%2FAcesso-Remoto---Gertec%3Fnode-id%3D0-1%26p%3Df%26t%3D3SXdnE5897VZjfKu-0%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D0%253A1',
-    externalUrl:
-      'https://www.figma.com/proto/k2qNBFJ36UY35nkhA4XFaQ/Acesso-Remoto---Gertec?node-id=0-1&p=f&t=3SXdnE5897VZjfKu-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
-    tags: ['UI/UX', 'Protótipo', 'Figma']
-  },
-  {
+  
+{
     title: 'SabeTudo',
     description:
       'Protótipo interativo de aplicativo desenhado no Figma.',

@@ -7,10 +7,7 @@ export interface FeaturedProject {
   links: { label: string; url: string }[];
 }
 
-// ============================================================
-// Projetos em destaque. Edite livremente: mude titulo, descricao,
-// tecnologias ou links, ou duplique o bloco para adicionar mais um.
-// ============================================================
+
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     title: 'Movva',
@@ -35,7 +32,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Desenvolvimento de funcionalidades da plataforma em conjunto com a equipe.',
       'Aplicação containerizada com Docker para facilitar o ambiente de desenvolvimento.'
     ],
-    tech: ['JavaScript', 'Java', 'Docker', 'HTML', 'CSS', 'Scrum'],
+    tech: ['JavaScript', 'Spring Boot', 'Docker', 'HTML', 'CSS', 'Scrum'],
     links: [
       { label: 'Código no GitHub', url: 'https://github.com/Kk3tillen/Suricato' }
     ]
